@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Project Landing – Real Estate Template</title>
+  <meta name="description" content="Reusable real estate landing page template for pre‑construction projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1115;        /* dark backgrounds */
+      --panel:#141821;     /* section bg */
+      --muted:#8b93a7;     /* muted text */
+      --text:#e8ecf3;      /* primary text */
+      --brand:#e53935;     /* brand red */
+      --brand-2:#111;      /* brand black */
+      --white:#fff;
+      --radius:18px;
+      --shadow:0 8px 30px rgba(0,0,0,.25);
+      --maxw:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{width:100%;max-width:var(--maxw);margin-inline:auto;padding:clamp(16px,2vw,24px)}
+    .pill{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .75rem;border-radius:999px;border:1px solid #2a2f3a;color:var(--muted);font-size:.85rem}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;border:none;cursor:pointer;font-weight:600;border-radius:12px;padding:.9rem 1.1rem;background:var(--brand);color:var(--white);box-shadow:var(--shadow);transition:.25s ease}
+    .btn:hover{transform:translateY(-1px);filter:saturate(1.1)}
+    .btn.alt{background:transparent;color:var(--white);border:1px solid #2a2f3a}
+    .btn.light{background:var(--white);color:#111}
+    .grid{display:grid;gap:clamp(16px,2vw,24px)}
+
+    /* Header */
+    header.site{position:fixed;inset:0 0 auto 0;z-index:50;background:linear-gradient(180deg, rgba(15,17,21,.8), transparent);backdrop-filter:saturate(1.2) blur(6px)}
+    header .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+    .brand{display:flex;align-items:center;gap:.75rem}
+    .brand .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#a30000)}
+    nav a{opacity:.85;margin-left:20px}
+    nav a:hover{opacity:1}
+
+    /* Hero */
+    .hero{position:relative;min-height:78vh;display:grid;place-items:center;overflow:hidden}
+    .hero-media{position:absolute;inset:0;z-index:-2}
+    .hero-media img, .hero-media video{width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+    .hero-overlay{position:absolute;inset:0;background:radial-gradient(1200px 500px at 20% 20%, rgba(255,255,255,.08), transparent), linear-gradient(180deg, rgba(15,17,21,.3), var(--bg))}
+    .hero .content{max-width:980px;padding:clamp(16px,2vw,24px);text-align:center}
+    .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:0 0 10px}
+    .hero p.lead{color:#c7ccda;font-size:clamp(1rem,1.7vw,1.2rem);margin:0 0 22px}
+    .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+    /* Section shells */
+    section{padding:64px 0}
+    section.alt{background:var(--panel)}
+    h2.section-title{font-size:clamp(1.4rem,3.5vw,2rem);margin:0 0 10px}
+    p.section-sub{margin:0 0 22px;color:var(--muted)}
+
+    /* Highlights bar */
+    .highlights{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .chip{background:#151a24;border:1px solid #232a38;border-radius:14px;padding:14px 16px}
+    .chip b{display:block;font-size:1.1rem;color:var(--white)}
+    .chip span{color:var(--muted);font-size:.9rem}
+    @media (max-width:900px){.highlights{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.highlights{grid-template-columns:1fr}}
+
+    /* Models grid */
+    .models{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    @media (max-width:1024px){.models{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.models{grid-template-columns:1fr}}
+    .card{background:#121620;border:1px solid #1f2431;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+    .card-media{position:relative;aspect-ratio:16/10;overflow:hidden}
+    .badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.6);color:#fff;padding:.35rem .6rem;border-radius:999px;font-size:.8rem;border:1px solid rgba(255,255,255,.15)}
+    .card-body{padding:16px 16px 18px;display:grid;gap:10px}
+    .specs{display:flex;flex-wrap:wrap;gap:10px;color:#cbd2e4;font-size:.95rem}
+    .spec{background:#161b26;border:1px solid #232a38;border-radius:9px;padding:.35rem .6rem}
+    .card-actions{margin-top:auto;display:flex;gap:10px}
+
+    /* Downloads */
+    .downloads{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:900px){.downloads{grid-template-columns:1fr 1fr}}
+    @media (max-width:560px){.downloads{grid-template-columns:1fr}}
+    .dl{display:flex;align-items:center;gap:12px;border-radius:14px;border:1px dashed #2b3342;background:#121620;padding:14px 16px}
+
+    /* Gallery */
+    .gallery{display:grid;gap:16px}
+    .slider{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid #1f2431}
+    .slides{display:flex;transition:transform .5s ease}
+    .slides img{width:100%;flex:0 0 100%;height:440px;object-fit:cover}
+    .slider-controls{position:absolute;inset:auto 0 0 0;display:flex;justify-content:center;gap:8px;padding:10px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.5))}
+    .dot{width:8px;height:8px;border-radius:50%;background:#9aa3b8;opacity:.6}
+    .dot.active{opacity:1;background:#fff}
+    .video-embed{position:relative;padding-top:56.25%;border-radius:var(--radius);overflow:hidden;border:1px solid #1f2431}
+    .video-embed iframe{position:absolute;inset:0;width:100%;height:100%}
+
+    /* Form */
+    form.contact{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    form.contact .full{grid-column:1/-1}
+    label{display:block;font-size:.9rem;margin:0 0 6px;color:#c7ccda}
+    input,select,textarea{width:100%;border-radius:12px;border:1px solid #2a3140;background:#0f131b;color:var(--text);padding:12px 12px;outline:none}
+    textarea{min-height:110px;resize:vertical}
+    .agree{display:flex;align-items:center;gap:10px;font-size:.9rem;color:#c7ccda}
+
+    /* Footer */
+    footer{background:#0b0d11;border-top:1px solid #1d2230;padding:32px 0;color:#c7ccda}
+    .foot{display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
+    .social{display:flex;gap:12px}
+    .whatsapp{display:inline-flex;align-items:center;gap:.5rem;background:#25d366;color:#111;border-radius:999px;padding:.6rem .9rem;font-weight:700}
+
+    /* Modal */
+    dialog.modal{border:none;border-radius:18px;max-width:min(1000px,92vw);width:100%;padding:0;overflow:hidden;background:#0f1115;color:var(--text)}
+    .modal header{padding:14px 16px;border-bottom:1px solid #1f2431;display:flex;justify-content:space-between;align-items:center}
+    .modal .frame{height:min(72vh,820px)}
+    .modal iframe{width:100%;height:100%;border:0}
+    .icon{width:20px;height:20px}
+
+    /* Reveal on scroll */
+    .reveal{opacity:0;transform:translateY(12px);transition:.6s ease}
+    .reveal.in{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site">
+    <div class="wrap container">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <strong>ProjectName</strong>
+      </div>
+      <nav>
+        <a href="#overview">Overview</a>
+        <a href="#models">Models</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact" class="btn alt" style="padding:.55rem .9rem">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-media">
+      <!-- Swap with video if desired -->
+      <img src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c238?q=80&w=2000&auto=format&fit=crop" alt="Modern townhomes exterior" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="content reveal in">
+      <span class="pill">New Release • Pre‑Construction</span>
+      <h1>Luxury Townhomes in Vaughan</h1>
+      <p class="lead">A boutique collection of contemporary 3–4 bed residences near parks, schools, and transit. Crafted by Leading Builder.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn">Register Now</a>
+        <a href="#models" class="btn light">View Floorplans</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section id="overview" class="alt">
+    <div class="container">
+      <h2 class="section-title">Project Overview</h2>
+      <p class="section-sub">Located at 123 Example Ave, Vaughan. Walkable neighbourhood, excellent schools, and quick access to Hwy 400 &amp; TTC. Built by <b>Example Developments</b> with an estimated completion in 2027.</p>
+
+      <div class="highlights reveal">
+        <div class="chip"><b>From $899k</b><span>Starting Price</span></div>
+        <div class="chip"><b>Townhomes</b><span>3–4 Beds</span></div>
+        <div class="chip"><b>1,500–2,100 sf</b><span>Home Sizes</span></div>
+        <div class="chip"><b>2027</b><span>Occupancy</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODELS / FLOORPLANS -->
+  <section id="models">
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
+        <div>
+          <h2 class="section-title">Models &amp; Floorplans</h2>
+          <p class="section-sub">Explore our curated selection. Click a card to view the floorplan PDF.</p>
+        </div>
+        <div class="pill">2–3 columns desktop • 1 column mobile</div>
+      </div>
+
+      <div class="models">
+        <!-- Card 1 -->
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=2000&auto=format&fit=crop" alt="Pinnacle model"/>
+            <span class="badge">Featured</span>
+          </div>
+          <div class="card-body">
+            <h3>Pinnacle</h3>
+            <div class="specs">
+              <span class="spec">Townhome</span>
+              <span class="spec">1,850 sf</span>
+              <span class="spec">3 bed</span>
+              <span class="spec">2.5 bath</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn" data-pdf="https://example.com/floorplans/pinnacle.pdf" data-modal>View Floorplan +</button>
+              <a class="btn alt" href="#contact">Register Interest</a>
+            </div>
+          </div>
+        </article>
+        <!-- Card 2 -->
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80&w=2000&auto=format&fit=crop" alt="Hillside model"/>
+          </div>
+          <div class="card-body">
+            <h3>Hillside</h3>
+            <div class="specs">
+              <span class="spec">Townhome</span>
+              <span class="spec">1,720 sf</span>
+              <span class="spec">3 bed</span>
+              <span class="spec">2.5 bath</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn" data-pdf="https://example.com/floorplans/hillside.pdf" data-modal>View Floorplan +</button>
+              <a class="btn alt" href="#contact">Register Interest</a>
+            </div>
+          </div>
+        </article>
+        <!-- Card 3 -->
+        <article class="card reveal">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1600585154154-1e4fe304c6f6?q=80&w=2000&auto=format&fit=crop" alt="Meadow model"/>
+          </div>
+          <div class="card-body">
+            <h3>Meadow</h3>
+            <div class="specs">
+              <span class="spec">Townhome</span>
+              <span class="spec">2,050 sf</span>
+              <span class="spec">4 bed</span>
+              <span class="spec">3 bath</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn" data-pdf="https://example.com/floorplans/meadow.pdf" data-modal>View Floorplan +</button>
+              <a class="btn alt" href="#contact">Register Interest</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOADS -->
+  <section id="downloads" class="alt">
+    <div class="container">
+      <h2 class="section-title">Downloads</h2>
+      <p class="section-sub">Access key documents. Buttons can link to PDFs or gated downloads.</p>
+
+      <div class="downloads">
+        <a class="dl reveal" href="/docs/brochure.pdf" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <div>
+            <b>Brochure</b>
+            <div class="muted">PDF • 8 MB</div>
+          </div>
+        </a>
+        <a class="dl reveal" href="/docs/price-list.pdf" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <div>
+            <b>Price List</b>
+            <div class="muted">Updated Monthly</div>
+          </div>
+        </a>
+        <a class="dl reveal" href="/docs/bonus-package.pdf" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4"/><path d="M20 7H4"/><path d="M20 17H4"/></svg>
+          <div>
+            <b>Bonus Package</b>
+            <div class="muted">Limited-Time Incentives</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY / VIRTUAL TOUR -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Gallery &amp; Virtual Tour</h2>
+      <p class="section-sub">Browse interior renderings or take a virtual walkthrough.</p>
+      <div class="grid" style="grid-template-columns:1.2fr .8fr">
+        <div class="slider reveal" data-slider>
+          <div class="slides">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=2000&auto=format&fit=crop" alt="Kitchen" />
+            <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80&w=2000&auto=format&fit=crop" alt="Living room" />
+            <img src="https://images.unsplash.com/photo-1505691723518-36a1e4e43a9b?q=80&w=2000&auto=format&fit=crop" alt="Bedroom" />
+          </div>
+          <div class="slider-controls" aria-hidden="true"></div>
+        </div>
+        <div class="video-embed reveal">
+          <!-- Swap with Matterport or Vimeo as needed -->
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Virtual Tour" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / REGISTRATION FORM -->
+  <section id="contact" class="alt">
+    <div class="container">
+      <h2 class="section-title">Register Your Interest</h2>
+      <p class="section-sub">Complete the form and we’ll send availability, pricing, and incentives.</p>
+
+      <form class="contact" netlify>
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" required placeholder="Jane Doe" />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="jane@example.com" />
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" placeholder="(555) 123‑4567" />
+        </div>
+        <div>
+          <label for="city">City</label>
+          <input id="city" name="city" placeholder="Vaughan" />
+        </div>
+        <div class="full">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us what you’re looking for…"></textarea>
+        </div>
+        <div class="full agree">
+          <input id="realtor" name="realtor" type="checkbox" />
+          <label for="realtor">I am a Realtor</label>
+        </div>
+        <div class="full" style="display:flex;gap:12px;align-items:center">
+          <button class="btn" type="submit">Submit</button>
+          <span id="form-status" class="muted" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container foot">
+      <div>
+        <b>ProjectName</b>
+        <div>123 Example Ave, Vaughan, ON</div>
+        <div>info@example.com • (555) 555‑5555</div>
+      </div>
+      <div class="social">
+        <a class="whatsapp" href="https://wa.me/15555555555" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL for PDFs -->
+  <dialog class="modal" id="pdfModal">
+    <header>
+      <strong>Floorplan</strong>
+      <button class="btn alt" id="closeModal" aria-label="Close">Close</button>
+    </header>
+    <div class="frame">
+      <iframe id="pdfFrame" title="Floorplan PDF"></iframe>
+    </div>
+  </dialog>
+
+  <script>
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{ threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Smooth anchor scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const id=a.getAttribute('href');
+        const target=document.querySelector(id);
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+
+    // Simple slider
+    document.querySelectorAll('[data-slider]').forEach(slider=>{
+      const track=slider.querySelector('.slides');
+      const imgs=[...track.children];
+      const dotsWrap=slider.querySelector('.slider-controls');
+      let i=0; const makeDots=()=>{ imgs.forEach((_,idx)=>{ const d=document.createElement('div'); d.className='dot'+(idx===0?' active':''); d.addEventListener('click',()=>go(idx)); dotsWrap.appendChild(d); });};
+      const go=(idx)=>{ i=idx%imgs.length; if(i<0) i=imgs.length-1; track.style.transform=`translateX(-${i*100}%)`; dotsWrap.querySelectorAll('.dot').forEach((d,di)=>d.classList.toggle('active',di===i)); };
+      makeDots(); let t=setInterval(()=>go(i+1),5000); slider.addEventListener('mouseenter',()=>clearInterval(t)); slider.addEventListener('mouseleave',()=>t=setInterval(()=>go(i+1),5000));
+    });
+
+    // Modal logic for PDFs
+    const modal=document.getElementById('pdfModal');
+    const frame=document.getElementById('pdfFrame');
+    document.querySelectorAll('[data-modal]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const url=btn.getAttribute('data-pdf');
+        frame.src=url; modal.showModal();
+      });
+    });
+    document.getElementById('closeModal').addEventListener('click',()=>{ modal.close(); frame.src=''; });
+
+    // Form fake submit (replace with real integration / Elementor form)
+    const form=document.querySelector('form.contact');
+    const status=document.getElementById('form-status');
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      status.textContent='Thank you! Your registration has been received.';
+      form.reset();
+    });
+  </script>
+
+  <!-- NOTES FOR WORDPRESS/ELEMENTOR MAPPING
+    - Each major <section> can become an Elementor Section; inner blocks map to Containers.
+    - Replace hero <img> with a background video widget if preferred.
+    - Cards can be created as a Repeater (ACF) or saved as a Template Part and duplicated.
+    - Buttons in Downloads map to Icon List / Buttons with dynamic links to PDFs.
+    - Contact form: replace with Elementor Form widget; enable email notifications & confirmation message.
+    - Export the final layout as a Template (.json) via Elementor > Templates > Export.
+  -->
+</body>
+</html>
